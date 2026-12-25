@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7fee7" />
+    <title>Sneakers - магазин кроссовок</title>
+    <link rel="icon" href="public/favicon.ico" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="min-h-screen bg-lime-50 p-8 text-slate-900">
+    <main class="mx-auto mt-6 w-[1200px] overflow-hidden rounded-3xl bg-white shadow-xl">
+      <header class="flex items-center justify-between border-b border-slate-200 px-10 py-8">
+        <a class="flex items-center gap-4" href="#/">
+          <img src="public/logo.png" alt="" class="h-12 w-12 object-contain" />
+          <span>
+            <span class="block text-xl font-bold uppercase">Sneakers</span>
+            <span class="block text-sm text-slate-400">Магазин лучших кроссовок</span>
+          </span>
+        </a>
+        <nav class="flex items-center gap-8 text-sm text-slate-500">
+          <button id="open-cart" class="flex items-center gap-2 transition hover:text-black" type="button">
+            <img src="public/cart.svg" alt="" class="h-5 w-5" /><b id="header-total" class="font-semibold">0 ₽</b>
+          </button>
+          <a class="flex items-center gap-2 transition hover:text-black" href="#/" aria-label="Главная">
+            <img src="public/profile.svg" alt="" class="h-5 w-5" /><span>Профиль</span>
+          </a>
+        </nav>
+      </header>
+
+      <section class="p-10">
+        <div class="flex items-center justify-between">
+          <h1 id="page-title" class="text-3xl font-bold">Все кроссовки</h1>
+          <div id="catalog-controls" class="flex gap-3">
+            <select id="sort" class="rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500">
+              <option value="title">По названию</option>
+              <option value="price">По цене (дешевле)</option>
+              <option value="-price">По цене (дороже)</option>
+            </select>
+            <label class="relative">
+              <img src="public/search.svg" alt="" class="absolute left-3 top-3 h-4 w-4" />
+              <input id="search" class="w-56 rounded-lg border border-slate-300 py-2 pl-10 pr-3 outline-none focus:border-slate-500" type="search" placeholder="Поиск..." />
+            </label>
+          </div>
+        </div>
+        <div id="products" class="mt-8 grid grid-cols-4 gap-5"></div>
+        <p id="empty-state" class="hidden py-20 text-center text-slate-500">Здесь пока ничего нет.</p>
+      </section>
+    </main>
+
+    <div id="drawer" class="fixed inset-0 z-30 hidden" aria-hidden="true">
+      <button id="backdrop" class="absolute inset-0 bg-black/50" aria-label="Закрыть корзину"></button>
+      <aside class="drawer-panel absolute right-0 top-0 flex h-full w-96 flex-col bg-white p-8 shadow-2xl" aria-label="Корзина">
+        <div class="mb-6 flex items-center gap-4">
+          <button id="close-cart" class="rounded p-1 text-2xl text-slate-400 hover:text-black" aria-label="Назад">←</button>
+          <h2 class="text-2xl font-bold">Корзина</h2>
+        </div>
+        <div id="cart-content" class="flex min-h-0 flex-1 flex-col"></div>
+      </aside>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
